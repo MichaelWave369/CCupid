@@ -1,0 +1,21 @@
+{
+  "version": "0.5.0",
+  "milestone": "Resident Relay",
+  "timestamp_utc": "2026-08-15T01:35:55Z",
+  "source_status": "PASS",
+  "runtime_build_status": "UNVERIFIED",
+  "npm_install": "TIMEOUT_60S",
+  "node_modules_present": false,
+  "verified": [
+    "5 architecture/invariant audits",
+    "79-file TS/TSX syntax audit",
+    "85-file relative import audit"
+  ],
+  "unverified": [
+    "Prisma client generation/schema validation",
+    "semantic TypeScript typecheck",
+    "Vitest execution",
+    "Next.js production build"
+  ],
+  "promotion_rule": "Do not mark Resident Relay runtime PASS until dependency-installed CI/local checks pass."
+}

@@ -1,0 +1,13 @@
+{
+  "milestone": "VISUAL_SPARK",
+  "version": "0.2.0",
+  "source_audit": "PASS",
+  "dependency_install": "TIMED_OUT_IN_SANDBOX",
+  "next_build": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+  "claim_boundary": "Source and structural/product-invariant audit passed. Runtime Next.js build is not claimed as passed.",
+  "framework_pins": {
+    "next": "16.3.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  }
+}

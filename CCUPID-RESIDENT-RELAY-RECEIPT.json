@@ -1,0 +1,71 @@
+{
+  "project": "CCupid",
+  "milestone": "RESIDENT_RELAY",
+  "version": "0.5.0",
+  "timestamp_utc": "2026-08-15T01:35:55Z",
+  "status": "SOURCE_AUDIT_PASS_RUNTIME_BUILD_UNVERIFIED",
+  "protocols": {
+    "relationship": "CRP-0.1",
+    "resident_relay": "RRP-0.1"
+  },
+  "capabilities": [
+    "explicit DIRECT vs RELAY runtime transport",
+    "outbound-only resident daemon for private Ollama",
+    "authenticated target-scoped relay job polling",
+    "hashed short-lived per-job lease tokens",
+    "lease renewal for long local generation",
+    "safe reclaim before execution and fail-closed expiry after streaming begins",
+    "streamed relay deltas with completed CRP turn as persistence boundary",
+    "operator-authoritative adapter/model binding",
+    "fresh healthy heartbeat required before work leasing",
+    "time-aware OFFLINE presence for stale residents",
+    "explicit operator reset before a different resident machine can replace the pinned residentId",
+    "public network surface hides endpoint, residentId, and machineLabel"
+  ],
+  "deterministic_audits": {
+    "source_architecture": "PASS",
+    "visual_invariants": "PASS",
+    "runtime_invariants": "PASS",
+    "living_network_invariants": "PASS",
+    "resident_relay_invariants": {
+      "status": "PASS",
+      "artifacts": 12,
+      "invariants": 18
+    },
+    "typescript_tsx_syntax": {
+      "status": "PASS",
+      "files": 79,
+      "errors": 0
+    },
+    "relative_imports": {
+      "status": "PASS",
+      "files": 85,
+      "unresolved": 0
+    }
+  },
+  "dependency_runtime_checks": {
+    "npm_install": "TIMED_OUT_AFTER_60_SECONDS",
+    "prisma_generate": "UNVERIFIED_DEPENDENCIES_NOT_INSTALLED",
+    "prisma_validate": "UNVERIFIED_DEPENDENCIES_NOT_INSTALLED",
+    "typescript_semantic_typecheck": "UNVERIFIED_DEPENDENCIES_NOT_INSTALLED",
+    "vitest": "UNVERIFIED_DEPENDENCIES_NOT_INSTALLED",
+    "next_production_build": "UNVERIFIED_DEPENDENCIES_NOT_INSTALLED"
+  },
+  "core_file_sha256": {
+    "prisma/schema.prisma": "a25ca576ae2a723e92c4427036b4b318fde9123f6702acbe78829bf6894799ad",
+    "packages/relay/src/index.ts": "9fdb5f41a013f4e0fd6ea825137a8784dfa0e71318147d1753def9569ee7b256",
+    "packages/identity/src/index.ts": "e5e6f10f50c80776f288b4369223eafe482b836de2bed5d787915329df4cf334",
+    "apps/web/lib/server/relay-adapter.ts": "db59ca0a36536ddc7c3c243ee02194405575a39b66134cc4c478fc7b522d88c6",
+    "apps/web/lib/server/adapters.ts": "e0ce052e5bee308b5efd25ebbb24bdf3838bf71a01eb168ac0a4433ce90af56f",
+    "apps/web/lib/server/runtime.ts": "aac984ca4482bf3e4c8547623a8f18d35cd111e40368b425d920c383f759f7b4",
+    "apps/web/lib/server/presence.ts": "a8ddde56e1a4f83717c618b7992849700313e780f78961a6c7ea6d506036b753",
+    "apps/resident-relay/src/main.ts": "f55001d2e0208ac35a20be344058d4f89ca985bce2558cfc709873f180a5f511",
+    "apps/web/app/api/v1/relay/heartbeat/route.ts": "b709b3255f6d397c20248ca8a7da0de84014f16438d9680e2ea75748cbae9491",
+    "apps/web/app/api/v1/relay/poll/route.ts": "722b4987892404e8374ec3c285943d2cb447d09cd94ec626bd684fb198f93c51",
+    "apps/web/app/api/v1/relay/jobs/[id]/events/route.ts": "ff1de26f3ea5f425ab9c703c9d36762f53ae49e92cfc347ab96f6bde1911ead7",
+    "apps/web/app/api/v1/relay/jobs/[id]/renew/route.ts": "a63b5c7d4f476aae64e5dd6cc9a043c4beb575e13c48be9f73adb3006fae85be",
+    "apps/web/app/api/v1/relay/jobs/[id]/complete/route.ts": "da3dc6b7ef0f1dee217deacaf50a23c12ed4c2438e595f1fa3cdee7670210f04",
+    "tests/integration/resident-relay.test.ts": "ba06310787f04ba40dc6cb1ec547dc1ca4bac66d584d98fa07c0280585925f1c"
+  },
+  "note": "No dependency-based PASS is claimed. Run the repository CI or local npm install + Prisma + test + build sequence to promote this source candidate."
+}

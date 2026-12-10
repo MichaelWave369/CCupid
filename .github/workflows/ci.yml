@@ -1,0 +1,47 @@
+name: CCupid Replication Crucible CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ccupid
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d ccupid"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ccupid?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:push
+      - run: npm run db:seed
+      - run: npm run audit:source
+      - run: npm run audit:visual
+      - run: npm run runtime-spark
+      - run: npm run living-network
+      - run: npm run resident-relay
+      - run: npm run capability-calibration
+      - run: npm run compatibility-lab
+      - run: npm run audit:prisma-semantic
+      - run: npm run replication-crucible
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:web

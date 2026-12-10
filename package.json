@@ -1,0 +1,53 @@
+{
+  "name": "ccupid-replication-crucible",
+  "version": "0.8.0",
+  "private": true,
+  "description": "CCupid Replication Crucible - repeated, counterbalanced, ablation-controlled relationship replication",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node --env-file-if-exists=.env --import tsx prisma/seed.ts",
+    "first-spark": "vitest run tests/integration/first-spark.test.ts tests/security/governance.test.ts",
+    "audit:source": "node scripts/source-audit.mjs",
+    "dev:web": "npm run dev -w @ccupid/web",
+    "build:web": "npm run build -w @ccupid/web",
+    "audit:visual": "node scripts/visual-audit.mjs",
+    "db:push": "prisma db push",
+    "runtime-spark": "node scripts/runtime-audit.mjs",
+    "dev": "npm run dev:web",
+    "cc:issue": "node --env-file-if-exists=.env --import tsx scripts/issue-credential.ts",
+    "cc:bind": "node --env-file-if-exists=.env --import tsx scripts/bind-runtime.ts",
+    "living-network": "node scripts/living-network-audit.mjs",
+    "dev:relay": "npm run dev -w @ccupid/resident-relay",
+    "start:relay": "npm run start -w @ccupid/resident-relay",
+    "resident-relay": "node scripts/resident-relay-audit.mjs",
+    "relay:reset": "node --env-file-if-exists=.env --import tsx scripts/reset-relay-resident.ts",
+    "capability-calibration": "node scripts/capability-calibration-audit.mjs",
+    "cc:calibrate": "node --env-file-if-exists=.env --import tsx scripts/calibrate-cc.ts",
+    "compatibility-lab": "node scripts/compatibility-lab-audit.mjs",
+    "pair:calibrate": "node --env-file-if-exists=.env --import tsx scripts/calibrate-pair.ts",
+    "replication-crucible": "node scripts/replication-crucible-audit.mjs",
+    "pair:replicate": "node --env-file-if-exists=.env --import tsx scripts/replicate-pair.ts",
+    "audit:prisma-semantic": "node scripts/prisma-semantic-audit.mjs",
+    "cc:register": "node --env-file-if-exists=.env --import tsx scripts/register-cc.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "prisma": "^6.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

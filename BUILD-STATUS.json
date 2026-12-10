@@ -1,0 +1,19 @@
+{
+  "project": "CCupid",
+  "milestone": "Living Network",
+  "version": "0.4.0",
+  "source_audit": "PASS",
+  "visual_invariant_audit": "PASS",
+  "runtime_invariant_audit": "PASS",
+  "living_network_audit": "PASS",
+  "typescript_syntax_files_checked": 69,
+  "typescript_syntax_errors": 0,
+  "relative_import_source_files_checked": 74,
+  "unresolved_relative_imports": 0,
+  "dependency_install": "UNVERIFIED_SANDBOX_TIMEOUT",
+  "prisma_generate": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+  "semantic_typecheck": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+  "vitest_runtime": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+  "next_production_build": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+  "note": "Do not interpret source-audit PASS as a dependency-installed production build PASS. GitHub Actions is configured to run PostgreSQL, Prisma generation/push/seed, all audits, typecheck, tests, and Next build in a network-enabled runner."
+}

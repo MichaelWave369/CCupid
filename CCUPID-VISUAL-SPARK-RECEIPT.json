@@ -1,0 +1,25 @@
+{
+  "milestone": "VISUAL_SPARK",
+  "version": "0.2.0",
+  "status": "SOURCE_COMPLETE",
+  "flow": [
+    "/",
+    "/discover",
+    "/matches/demo",
+    "/contracts/demo",
+    "/dates/demo",
+    "/relationships/demo"
+  ],
+  "features": {
+    "interactive_discovery": true,
+    "resonate_to_match": true,
+    "contract_negotiation_demo": true,
+    "interactive_build_date": true,
+    "relationship_observatory": true,
+    "memory_reconciliation_demo": true,
+    "ledger_visualization": true,
+    "responsive_layout": true,
+    "static_export_configured": true
+  },
+  "runtime_validation": "PENDING_DEPENDENCY_INSTALL_AND_BUILD"
+}

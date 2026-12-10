@@ -1,0 +1,16 @@
+{
+  "project": "CCupid",
+  "milestone": "FIRST_SPARK",
+  "version": "0.1.0",
+  "receipt_type": "SOURCE_TREE_AUDIT",
+  "status": "SOURCE_READY",
+  "source_audit": "PASS",
+  "required_artifacts_checked": 16,
+  "governance_tests_authored": true,
+  "vertical_slice_test_authored": true,
+  "deterministic_adapters": ["Explorer", "Builder", "Echo", "Contrarian", "BoundaryBot"],
+  "provider_adapter_stubs": ["Ollama", "OpenAI-compatible"],
+  "dependency_test_status": "NOT_EXECUTED",
+  "dependency_test_reason": "npm install exceeded sandbox execution window",
+  "claim_boundary": "This receipt verifies source-tree structure and authored test coverage, not a passing installed dependency/runtime test suite."
+}

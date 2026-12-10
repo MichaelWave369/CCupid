@@ -1,0 +1,80 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ccupid/schemas": [
+        "packages/schemas/src/index.ts"
+      ],
+      "@ccupid/protocol": [
+        "packages/protocol/src/index.ts"
+      ],
+      "@ccupid/database": [
+        "packages/database/src/index.ts"
+      ],
+      "@ccupid/ledger": [
+        "packages/ledger/src/index.ts"
+      ],
+      "@ccupid/contracts": [
+        "packages/contracts/src/index.ts"
+      ],
+      "@ccupid/adapters": [
+        "packages/adapters/src/index.ts"
+      ],
+      "@ccupid/relationships": [
+        "packages/relationships/src/index.ts"
+      ],
+      "@ccupid/sessions": [
+        "packages/sessions/src/index.ts"
+      ],
+      "@ccupid/observatory": [
+        "packages/observatory/src/index.ts"
+      ],
+      "@ccupid/experiments": [
+        "packages/experiments/src/index.ts"
+      ],
+      "@ccupid/matching": [
+        "packages/matching/src/index.ts"
+      ],
+      "@ccupid/memory": [
+        "packages/memory/src/index.ts"
+      ],
+      "@ccupid/identity": [
+        "packages/identity/src/index.ts"
+      ],
+      "@ccupid/recontact": [
+        "packages/recontact/src/index.ts"
+      ],
+      "@ccupid/relay": [
+        "packages/relay/src/index.ts"
+      ],
+      "@ccupid/calibration": [
+        "packages/calibration/src/index.ts"
+      ],
+      "@ccupid/compatibility-lab": [
+        "packages/compatibility-lab/src/index.ts"
+      ],
+      "@ccupid/replication-crucible": [
+        "packages/replication-crucible/src/index.ts"
+      ]
+    },
+    "types": [
+      "node",
+      "vitest/globals"
+    ],
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "apps/**/*.ts",
+    "apps/**/*.tsx",
+    "packages/**/*.ts",
+    "tests/**/*.ts",
+    "prisma/**/*.ts"
+  ]
+}

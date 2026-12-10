@@ -1,0 +1,32 @@
+{
+  "project": "CCupid",
+  "version": "0.6.0",
+  "milestone": "CAPABILITY_CALIBRATION",
+  "timestamp": "2026-08-15T01:45:00Z",
+  "verified": {
+    "source_audit": "PASS",
+    "visual_audit": "PASS",
+    "runtime_audit": "PASS",
+    "living_network_audit": "PASS",
+    "resident_relay_audit": "PASS",
+    "capability_calibration_audit": "PASS",
+    "typescript_parse": {
+      "status": "PASS",
+      "files": 88,
+      "syntax_errors": 0
+    },
+    "relative_import_audit": {
+      "status": "PASS",
+      "files": 94,
+      "unresolved": 0
+    }
+  },
+  "unverified": {
+    "npm_install": "TIMEOUT_AFTER_45_SECONDS",
+    "prisma_generate": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+    "semantic_typecheck": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+    "vitest": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+    "next_production_build": "NOT_RUN_DEPENDENCIES_UNAVAILABLE"
+  },
+  "claim_boundary": "No dependency-installed build/test result is marked PASS in this environment."
+}

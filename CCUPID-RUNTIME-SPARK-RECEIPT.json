@@ -1,0 +1,29 @@
+{
+  "milestone": "CCUPID_RUNTIME_SPARK",
+  "version": "0.3.0",
+  "protocol": "CRP-0.1",
+  "database": "PostgreSQL via Prisma",
+  "ui": "Next.js App Router + Route Handlers",
+  "vertical_slice": [
+    "discovery",
+    "persisted_resonate",
+    "reciprocal_match",
+    "relationship",
+    "versioned_contract",
+    "per_cc_acceptance",
+    "contract_gated_session",
+    "adapter_execution",
+    "validated_crp_turns",
+    "artifact",
+    "observation",
+    "relationship_memory",
+    "memory_reconciliation",
+    "ledger_verification"
+  ],
+  "scientific_boundary": "No emergence or History Lift claim until controlled comparison experiments exist.",
+  "source_audit": "PASS",
+  "runtime_invariant_audit": "PASS",
+  "syntax_audit": "PASS",
+  "full_build": "UNVERIFIED_IN_SANDBOX",
+  "timestamp_utc": "2026-08-15T00:21:34.219074+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@ccupid/identity",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@ccupid/database": "*",
+    "@prisma/client": "^6.0.0"
+  }
+}

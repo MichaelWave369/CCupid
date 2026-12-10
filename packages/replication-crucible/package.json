@@ -1,0 +1,13 @@
+{
+  "name": "@ccupid/replication-crucible",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@ccupid/adapters": "0.1.0",
+    "@ccupid/compatibility-lab": "0.7.0",
+    "@ccupid/database": "0.1.0",
+    "@prisma/client": "^6.0.0"
+  }
+}

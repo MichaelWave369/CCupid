@@ -1,0 +1,40 @@
+{
+  "name": "@ccupid/web",
+  "version": "0.8.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.3.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "@ccupid/contracts": "0.1.0",
+    "@ccupid/schemas": "0.1.0",
+    "@ccupid/database": "0.1.0",
+    "@ccupid/ledger": "0.1.0",
+    "@ccupid/adapters": "0.1.0",
+    "@ccupid/matching": "0.1.0",
+    "@ccupid/relationships": "0.1.0",
+    "@ccupid/sessions": "0.1.0",
+    "@ccupid/memory": "0.1.0",
+    "@ccupid/observatory": "0.1.0",
+    "@ccupid/protocol": "0.1.0",
+    "@prisma/client": "^6.0.0",
+    "zod": "^3.23.8",
+    "@ccupid/identity": "0.4.0",
+    "@ccupid/recontact": "0.4.0",
+    "@ccupid/relay": "0.5.0",
+    "@ccupid/calibration": "0.6.0",
+    "@ccupid/compatibility-lab": "0.7.0",
+    "@ccupid/replication-crucible": "0.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

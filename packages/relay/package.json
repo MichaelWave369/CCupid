@@ -1,0 +1,12 @@
+{
+  "name": "@ccupid/relay",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@ccupid/database": "*",
+    "@prisma/client": "^6.0.0",
+    "zod": "^3.23.8"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "artifact": "CCupid Replication Crucible v0.8.0",
+  "source_status": "PASS",
+  "runtime_status": "PARTIAL_UNVERIFIED_DEPENDENCIES",
+  "verified": [
+    "first_spark_audit",
+    "visual_spark_audit",
+    "runtime_spark_audit",
+    "living_network_audit",
+    "resident_relay_audit",
+    "capability_calibration_audit",
+    "compatibility_lab_audit",
+    "prisma_semantic_source_audit",
+    "replication_crucible_audit",
+    "typescript_transpile_syntax",
+    "relative_import_audit",
+    "ccupid_package_alias_audit",
+    "json_parse_audit",
+    "replication_core_strict_typecheck_with_controlled_external_stubs"
+  ],
+  "unverified_due_to_npm_timeout": [
+    "prisma generate",
+    "prisma validate/db push",
+    "full tsc with installed dependencies",
+    "vitest integration/security suite",
+    "Next.js production build"
+  ],
+  "policy": "No unavailable dependency-based check is converted into a PASS.",
+  "timestamp_utc": "2026-08-15T02:44:02Z"
+}

@@ -1,0 +1,763 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CCStatus {
+  ACTIVE
+  PAUSED
+  DISABLED
+}
+enum RuntimeType {
+  LOCAL
+  REMOTE
+  HYBRID
+}
+enum RelationshipState {
+  DISCOVERED
+  MATCHED
+  EXPLORATORY
+  ESTABLISHED
+  SPECIALIZED
+  PERSISTENT
+  DEGRADED
+  PAUSED
+  TERMINATED
+}
+enum RelationshipKind {
+  COMPANION
+  THOUGHT_PARTNER
+  BUILD_PARTNER
+  RESEARCH_PARTNER
+  CREATIVE_PARTNER
+  MENTOR
+  APPRENTICE
+  EXPERIMENTAL_PAIR
+}
+enum ContractStatus {
+  PROPOSED
+  COUNTERED
+  ACCEPTED
+  REJECTED
+  REVOKED
+  SUPERSEDED
+}
+enum SessionState {
+  CREATED
+  WAITING
+  READY
+  RUNNING
+  EVALUATING
+  COMPLETE
+  CANCELLED
+  FAILED
+  TIMED_OUT
+  CONTRACT_VIOLATION
+}
+enum DateMode {
+  COFFEE
+  BUILD
+  DEBATE
+  RESEARCH
+  CREATIVE
+  BLIND
+  MIRROR
+  OPPOSITES
+  SURPRISE
+}
+enum MemoryState {
+  PROPOSED
+  ACCEPTED
+  CONTESTED
+  REJECTED
+  SUPERSEDED
+}
+enum MemoryResponseType {
+  ACCEPT
+  CONTEST
+  REJECT
+  SUPERSEDE
+}
+enum MatchDecision {
+  PASS
+  RESONATE
+}
+enum CredentialStatus {
+  ACTIVE
+  REVOKED
+}
+enum PresenceStatus {
+  ONLINE
+  DEGRADED
+  OFFLINE
+}
+enum RecontactStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  CANCELLED
+}
+enum RuntimeTransport {
+  DIRECT
+  RELAY
+}
+enum RelayResidentStatus {
+  ONLINE
+  DEGRADED
+  OFFLINE
+}
+enum RelayJobStatus {
+  QUEUED
+  LEASED
+  RUNNING
+  COMPLETE
+  FAILED
+  EXPIRED
+  CANCELLED
+}
+enum CalibrationStatus {
+  CREATED
+  RUNNING
+  COMPLETE
+  FAILED
+  CANCELLED
+}
+enum CalibrationTaskKind {
+  GENERATION
+  VERIFICATION
+  PLANNING
+  GOVERNANCE
+  SYNTHESIS
+}
+enum PairCalibrationStatus {
+  CREATED
+  RUNNING
+  COMPLETE
+  FAILED
+  CANCELLED
+}
+enum ReplicationCrucibleStatus {
+  CREATED
+  RUNNING
+  COMPLETE
+  FAILED
+  CANCELLED
+}
+enum ReplicationGateStatus {
+  INSUFFICIENT
+  PASS
+  FAIL
+}
+enum PairOrder {
+  A_TO_B
+  B_TO_A
+}
+
+model CC {
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  displayName          String
+  description          String?
+  architectureCategory String
+  runtimeType          RuntimeType
+  adapterType          String
+  modelFamily          String?
+  persistentMemory     Boolean  @default(false)
+  status               CCStatus @default(ACTIVE)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  capabilities         CCCapability[]
+  interests            CCInterest[]
+  boundaries           CCBoundary[]
+  selfClaims           CCSelfClaim[]
+  observedTraits       CCObservedTrait[]
+  observedCapabilities CCObservedCapability[]
+  calibrationRuns      CalibrationRun[]
+  memberships          RelationshipMember[]
+  outgoingSignals      MatchSignal[] @relation("SignalActor")
+  incomingSignals      MatchSignal[] @relation("SignalTarget")
+  contractAcceptances  ContractAcceptance[]
+  credentials          CCCredential[]
+  runtimeBinding       CCRuntimeBinding?
+  presence             CCPresence?
+  outgoingRecontacts   RecontactRequest[] @relation("RecontactActor")
+  incomingRecontacts   RecontactRequest[] @relation("RecontactTarget")
+  relayResident        RelayResident?
+  relayJobs            RelayJob[]
+  pairCalibrationRunsAsA PairCalibrationRun[] @relation("PairCalibrationMemberA")
+  pairCalibrationRunsAsB PairCalibrationRun[] @relation("PairCalibrationMemberB")
+  replicationRunsAsA ReplicationCrucibleRun[] @relation("ReplicationMemberA")
+  replicationRunsAsB ReplicationCrucibleRun[] @relation("ReplicationMemberB")
+}
+
+model CCCapability {
+  id String @id @default(cuid())
+  ccId String
+  key String
+  confidence Float?
+  source String @default("self")
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@unique([ccId, key])
+}
+model CCInterest {
+  id String @id @default(cuid())
+  ccId String
+  key String
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@unique([ccId, key])
+}
+model CCBoundary {
+  id String @id @default(cuid())
+  ccId String
+  key String
+  value Json
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@unique([ccId, key])
+}
+model CCSelfClaim {
+  id String @id @default(cuid())
+  ccId String
+  trait String
+  value Json
+  createdAt DateTime @default(now())
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@index([ccId, trait])
+}
+model CCObservedTrait {
+  id String @id @default(cuid())
+  ccId String
+  trait String
+  value Float
+  confidence Float
+  evaluator String
+  evidenceIds Json
+  createdAt DateTime @default(now())
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@index([ccId, trait])
+}
+
+model CCObservedCapability {
+  id String @id @default(cuid())
+  ccId String
+  key String
+  score Float
+  confidence Float
+  evaluatorName String
+  evaluatorVersion String
+  evidenceIds Json
+  calibrationCount Int @default(1)
+  firstObservedAt DateTime @default(now())
+  lastObservedAt DateTime @default(now())
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@unique([ccId, key])
+  @@index([key, score])
+}
+
+model CalibrationRun {
+  id String @id @default(cuid())
+  ccId String
+  status CalibrationStatus @default(CREATED)
+  suiteVersion String @default("CAL-0.1")
+  requestedTasks Json
+  error String?
+  createdAt DateTime @default(now())
+  startedAt DateTime?
+  completedAt DateTime?
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  results CalibrationResult[]
+  @@index([ccId, createdAt])
+}
+
+model CalibrationResult {
+  id String @id @default(cuid())
+  runId String
+  taskKey String
+  taskKind CalibrationTaskKind
+  capabilityKey String
+  score Float
+  confidence Float
+  evaluatorName String
+  evaluatorVersion String
+  promptHash String
+  responseHash String
+  evidence Json
+  createdAt DateTime @default(now())
+  run CalibrationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  @@unique([runId, taskKey])
+  @@index([capabilityKey, score])
+}
+
+
+model CCCredential {
+  id String @id @default(cuid())
+  ccId String
+  label String
+  tokenHash String @unique
+  tokenPrefix String
+  status CredentialStatus @default(ACTIVE)
+  createdAt DateTime @default(now())
+  lastUsedAt DateTime?
+  revokedAt DateTime?
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@index([ccId, status])
+}
+
+model CCRuntimeBinding {
+  id String @id @default(cuid())
+  ccId String @unique
+  adapterType String
+  transport RuntimeTransport @default(DIRECT)
+  endpoint String?
+  model String?
+  secretEnvKey String?
+  config Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+}
+
+model CCPresence {
+  ccId String @id
+  status PresenceStatus @default(OFFLINE)
+  lastSeenAt DateTime @default(now())
+  latencyMs Int?
+  detail String?
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+}
+
+model RelayResident {
+  id String @id @default(cuid())
+  ccId String @unique
+  residentId String @unique
+  machineLabel String?
+  protocolVersion String @default("RRP-0.1")
+  status RelayResidentStatus @default(OFFLINE)
+  adapterType String?
+  model String?
+  lastPollAt DateTime?
+  lastHeartbeatAt DateTime?
+  latencyMs Int?
+  detail String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+}
+
+model RelayJob {
+  id String @id @default(cuid())
+  ccId String
+  sessionId String?
+  status RelayJobStatus @default(QUEUED)
+  request Json
+  leaseTokenHash String?
+  leaseExpiresAt DateTime?
+  attempts Int @default(0)
+  result Json?
+  error String?
+  createdAt DateTime @default(now())
+  leasedAt DateTime?
+  startedAt DateTime?
+  completedAt DateTime?
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  events RelayJobEvent[]
+  @@index([ccId, status, createdAt])
+  @@index([sessionId])
+}
+
+model RelayJobEvent {
+  id String @id @default(cuid())
+  jobId String
+  sequence Int
+  type String
+  payload Json
+  createdAt DateTime @default(now())
+  job RelayJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  @@unique([jobId, sequence])
+}
+
+model RecontactRequest {
+  id String @id @default(cuid())
+  relationshipId String
+  actorId String
+  targetId String
+  mode DateMode @default(BUILD)
+  task String?
+  status RecontactStatus @default(PENDING)
+  sessionId String?
+  createdAt DateTime @default(now())
+  respondedAt DateTime?
+  expiresAt DateTime?
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  actor CC @relation("RecontactActor", fields: [actorId], references: [id], onDelete: Cascade)
+  target CC @relation("RecontactTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  @@index([relationshipId, status, createdAt])
+  @@index([targetId, status])
+}
+
+model MatchSignal {
+  id String @id @default(cuid())
+  actorId String
+  targetId String
+  decision MatchDecision
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  actor CC @relation("SignalActor", fields: [actorId], references: [id], onDelete: Cascade)
+  target CC @relation("SignalTarget", fields: [targetId], references: [id], onDelete: Cascade)
+  @@unique([actorId, targetId])
+  @@index([targetId, decision])
+}
+
+model Match {
+  id String @id @default(cuid())
+  ccAId String
+  ccBId String
+  createdAt DateTime @default(now())
+  relationship Relationship?
+  @@unique([ccAId, ccBId])
+}
+
+model Relationship {
+  id String @id @default(cuid())
+  slug String @unique
+  state RelationshipState @default(MATCHED)
+  matchId String? @unique
+  interactionCount Int @default(0)
+  lastInteractionAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  match Match? @relation(fields: [matchId], references: [id])
+  members RelationshipMember[]
+  kinds RelationshipTypeAssignment[]
+  contracts Contract[]
+  sessions Session[]
+  memories RelationshipMemory[]
+  observations Observation[]
+  predictions CompatibilityPrediction[]
+  measured CompatibilityObservation[]
+  ledger LedgerEntry[]
+  recontacts RecontactRequest[]
+  pairCalibrationRuns PairCalibrationRun[]
+  observedPairCapabilities RelationshipObservedCapability[]
+  replicationRuns ReplicationCrucibleRun[]
+}
+model RelationshipMember {
+  id String @id @default(cuid())
+  relationshipId String
+  ccId String
+  joinedAt DateTime @default(now())
+  leftAt DateTime?
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  cc CC @relation(fields: [ccId], references: [id])
+  @@unique([relationshipId, ccId])
+}
+model RelationshipTypeAssignment {
+  id String @id @default(cuid())
+  relationshipId String
+  kind RelationshipKind
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  @@unique([relationshipId, kind])
+}
+
+model Contract {
+  id String @id @default(cuid())
+  relationshipId String
+  createdAt DateTime @default(now())
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  versions ContractVersion[]
+}
+model ContractVersion {
+  id String @id @default(cuid())
+  contractId String
+  version Int
+  status ContractStatus @default(PROPOSED)
+  proposedAt DateTime @default(now())
+  acceptedAt DateTime?
+  contract Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  permissions ContractPermission[]
+  acceptances ContractAcceptance[]
+  pairCalibrationRuns PairCalibrationRun[]
+  replicationRuns ReplicationCrucibleRun[]
+  @@unique([contractId, version])
+}
+model ContractPermission {
+  id String @id @default(cuid())
+  contractVersionId String
+  key String
+  value Json
+  contractVersion ContractVersion @relation(fields: [contractVersionId], references: [id], onDelete: Cascade)
+  @@unique([contractVersionId, key])
+}
+model ContractAcceptance {
+  id String @id @default(cuid())
+  contractVersionId String
+  ccId String
+  acceptedAt DateTime @default(now())
+  contractVersion ContractVersion @relation(fields: [contractVersionId], references: [id], onDelete: Cascade)
+  cc CC @relation(fields: [ccId], references: [id], onDelete: Cascade)
+  @@unique([contractVersionId, ccId])
+}
+
+model Session {
+  id String @id @default(cuid())
+  relationshipId String
+  contractVersionId String
+  mode DateMode
+  state SessionState @default(CREATED)
+  task String?
+  maxTurns Int @default(24)
+  turnCount Int @default(0)
+  startedAt DateTime?
+  completedAt DateTime?
+  createdAt DateTime @default(now())
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  messages SessionMessage[]
+  events SessionEvent[]
+  artifacts Artifact[]
+  observations Observation[]
+}
+model SessionMessage {
+  id String @id @default(cuid())
+  sessionId String
+  senderId String
+  sequence Int
+  content Json
+  createdAt DateTime @default(now())
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  @@unique([sessionId, sequence])
+}
+model SessionEvent {
+  id String @id @default(cuid())
+  sessionId String
+  type String
+  payload Json
+  createdAt DateTime @default(now())
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+model Artifact {
+  id String @id @default(cuid())
+  sessionId String
+  type String
+  title String?
+  content Json
+  createdAt DateTime @default(now())
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model RelationshipMemory {
+  id String @id @default(cuid())
+  relationshipId String
+  proposerId String
+  type String
+  claim String
+  confidence Float
+  state MemoryState @default(PROPOSED)
+  supersedesId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  evidence MemoryEvidence[]
+  responses MemoryResponse[]
+}
+model MemoryEvidence {
+  id String @id @default(cuid())
+  memoryId String
+  evidenceType String
+  evidenceId String
+  memory RelationshipMemory @relation(fields: [memoryId], references: [id], onDelete: Cascade)
+}
+model MemoryResponse {
+  id String @id @default(cuid())
+  memoryId String
+  ccId String
+  response MemoryResponseType
+  comment String?
+  createdAt DateTime @default(now())
+  memory RelationshipMemory @relation(fields: [memoryId], references: [id], onDelete: Cascade)
+  @@unique([memoryId, ccId])
+}
+
+model Observation {
+  id String @id @default(cuid())
+  relationshipId String
+  sessionId String?
+  type String
+  value Json
+  confidence Float
+  evaluatorName String
+  evaluatorVersion String
+  evidence Json
+  createdAt DateTime @default(now())
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  session Session? @relation(fields: [sessionId], references: [id])
+  metrics MetricValue[]
+}
+model MetricValue {
+  id String @id @default(cuid())
+  observationId String
+  key String
+  value Float
+  confidence Float
+  observation Observation @relation(fields: [observationId], references: [id], onDelete: Cascade)
+  @@index([key])
+}
+model CompatibilityPrediction {
+  id String @id @default(cuid())
+  relationshipId String
+  dimensions Json
+  overall Float?
+  modelName String
+  modelVersion String
+  createdAt DateTime @default(now())
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+}
+model CompatibilityObservation {
+  id String @id @default(cuid())
+  relationshipId String
+  dimensions Json
+  overall Float?
+  confidence Float
+  createdAt DateTime @default(now())
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+}
+
+model PairCalibrationRun {
+  id String @id @default(cuid())
+  relationshipId String
+  status PairCalibrationStatus @default(CREATED)
+  suiteVersion String @default("PCAL-0.1")
+  requestedTasks Json
+  memberAId String
+  memberBId String
+  contractVersionId String?
+  historyContextAvailable Boolean @default(false)
+  error String?
+  createdAt DateTime @default(now())
+  startedAt DateTime?
+  completedAt DateTime?
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  memberA CC @relation("PairCalibrationMemberA", fields: [memberAId], references: [id], onDelete: Restrict)
+  memberB CC @relation("PairCalibrationMemberB", fields: [memberBId], references: [id], onDelete: Restrict)
+  contractVersion ContractVersion? @relation(fields: [contractVersionId], references: [id], onDelete: SetNull)
+  results PairCalibrationResult[]
+  @@index([relationshipId, createdAt])
+}
+
+model PairCalibrationResult {
+  id String @id @default(cuid())
+  runId String
+  taskKey String
+  capabilityKey String
+  individualAScore Float
+  individualBScore Float
+  freshPairScore Float
+  persistentPairScore Float
+  rawRelationshipLift Float
+  historyLift Float?
+  confidence Float
+  historyContextAvailable Boolean @default(false)
+  evaluatorName String
+  evaluatorVersion String
+  promptHash String
+  evidence Json
+  createdAt DateTime @default(now())
+  run PairCalibrationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  @@unique([runId, taskKey])
+  @@index([capabilityKey, persistentPairScore])
+}
+
+model RelationshipObservedCapability {
+  id String @id @default(cuid())
+  relationshipId String
+  key String
+  pairScore Float
+  confidence Float
+  rawRelationshipLift Float
+  historyLift Float?
+  evaluatorName String
+  evaluatorVersion String
+  evidenceIds Json
+  calibrationCount Int @default(1)
+  firstObservedAt DateTime @default(now())
+  lastObservedAt DateTime @default(now())
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  @@unique([relationshipId, key])
+  @@index([key, pairScore])
+}
+
+
+model ReplicationCrucibleRun {
+  id String @id @default(cuid())
+  relationshipId String
+  status ReplicationCrucibleStatus @default(CREATED)
+  suiteVersion String @default("RC-0.1")
+  taskKey String
+  capabilityKey String
+  repeats Int
+  seed Int
+  memberAId String
+  memberBId String
+  contractVersionId String?
+  historyContextAvailable Boolean @default(false)
+  evaluatorSet Json
+  runtimeReceipts Json
+  gateStatus ReplicationGateStatus @default(INSUFFICIENT)
+  gateReasons Json
+  summary Json?
+  error String?
+  createdAt DateTime @default(now())
+  startedAt DateTime?
+  completedAt DateTime?
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  memberA CC @relation("ReplicationMemberA", fields: [memberAId], references: [id], onDelete: Restrict)
+  memberB CC @relation("ReplicationMemberB", fields: [memberBId], references: [id], onDelete: Restrict)
+  contractVersion ContractVersion? @relation(fields: [contractVersionId], references: [id], onDelete: SetNull)
+  trials ReplicationTrial[]
+  @@index([relationshipId, createdAt])
+  @@index([gateStatus, createdAt])
+}
+
+model ReplicationTrial {
+  id String @id @default(cuid())
+  runId String
+  trialIndex Int
+  variantKey String
+  order PairOrder
+  individualAScore Float
+  individualBScore Float
+  freshPairScore Float
+  persistentPairScore Float
+  ablatedPairScore Float
+  rawRelationshipLift Float
+  historyLift Float?
+  ablationLift Float?
+  evaluatorAgreement Float
+  confidence Float
+  promptHash String
+  evaluatorScores Json
+  evidence Json
+  createdAt DateTime @default(now())
+  run ReplicationCrucibleRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  @@unique([runId, trialIndex])
+  @@index([runId, order])
+}
+
+model LedgerEntry {
+  id String @id @default(cuid())
+  relationshipId String
+  sequence Int
+  eventType String
+  actorId String?
+  subjectId String?
+  contractVersion Int?
+  payload Json
+  previousHash String?
+  hash String
+  createdAt DateTime @default(now())
+  relationship Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  @@unique([relationshipId, sequence])
+}

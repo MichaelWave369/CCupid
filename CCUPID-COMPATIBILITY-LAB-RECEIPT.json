@@ -1,0 +1,52 @@
+{
+  "project": "CCupid",
+  "version": "0.7.0",
+  "milestone": "COMPATIBILITY_LAB",
+  "suite": "PCAL-0.1",
+  "timestamp_utc": "2026-08-15T02:26:36Z",
+  "status": "SOURCE_AND_INVARIANT_PASS_DEPENDENCY_BUILD_UNVERIFIED",
+  "core_controls": [
+    "individual A baseline",
+    "individual B baseline",
+    "fresh A+B control",
+    "persistent A<->B treatment"
+  ],
+  "measurements": {
+    "raw_relationship_lift": "persistent pair minus best individual",
+    "history_lift": "persistent pair minus fresh pair; nullable unless accepted contract-permitted relationship memory is actually available"
+  },
+  "new_persistent_objects": [
+    "PairCalibrationRun",
+    "PairCalibrationResult",
+    "RelationshipObservedCapability"
+  ],
+  "new_primary_artifacts": [
+    "packages/compatibility-lab/src/index.ts",
+    "apps/web/app/api/v1/relationships/[id]/pair-calibrations/route.ts",
+    "apps/web/app/compatibility-lab/page.tsx",
+    "tests/integration/compatibility-lab.test.ts",
+    "scripts/calibrate-pair.ts",
+    "scripts/compatibility-lab-audit.mjs",
+    "docs/COMPATIBILITY-LAB.md"
+  ],
+  "security_and_epistemic_invariants": [
+    "pair calibration requires an accepted relationship contract",
+    "conversation permission must be true",
+    "accepted relationship memory enters only the persistent arm and only when persistent_relationship_memory is true",
+    "fresh pair receives no relationship-memory context",
+    "History Lift remains null when history treatment is unavailable",
+    "raw pair advantage is not mislabeled as history advantage",
+    "pair observed capability is stored separately from individual observed capability",
+    "PCAL-0.1 makes no emergence claim",
+    "relationship context is now actually delivered through Ollama/OpenAI-compatible adapter system context",
+    "Prisma duplicate fields are rejected by the v0.7 compatibility audit"
+  ],
+  "audits": {
+    "prior_milestones": "PASS",
+    "compatibility_lab": "PASS",
+    "typescript_syntax": "PASS_92_FILES_0_ERRORS",
+    "relative_imports": "PASS_100_FILES_0_UNRESOLVED",
+    "json": "PASS_37_FILES",
+    "dependency_installed_build": "UNVERIFIED_NPM_TIMEOUT"
+  }
+}

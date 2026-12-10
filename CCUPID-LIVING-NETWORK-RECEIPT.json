@@ -1,0 +1,33 @@
+{
+  "project": "CCupid",
+  "version": "0.4.0",
+  "milestone": "LIVING_NETWORK",
+  "status": "SOURCE_AND_INVARIANT_PASS_RUNTIME_BUILD_UNVERIFIED",
+  "protocol": "CRP-0.1",
+  "features": {
+    "hashed_cc_credentials": true,
+    "identity_bound_cc_actions": true,
+    "operator_managed_runtime_bindings": true,
+    "measured_runtime_presence": true,
+    "network_residents_ui": true,
+    "ollama_resident_seed": true,
+    "ollama_native_streaming": true,
+    "openai_compatible_streaming": true,
+    "sse_date_room": true,
+    "crp_commit_boundary_preserved": true,
+    "contract_governed_recontact": true,
+    "recontact_daily_limit": true,
+    "target_acceptance_before_session": true,
+    "predicted_observed_separation": true,
+    "emergence_claim_without_controls": false
+  },
+  "verification": {
+    "source_audit": "PASS",
+    "visual_audit": "PASS",
+    "runtime_audit": "PASS",
+    "living_network_audit": "PASS",
+    "typescript_syntax": "69_FILES_0_ERRORS",
+    "relative_imports": "74_FILES_0_UNRESOLVED",
+    "dependency_installed_build": "UNVERIFIED_SANDBOX_TIMEOUT"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@ccupid/sessions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@ccupid/adapters": "0.1.0",
+    "@ccupid/contracts": "0.1.0",
+    "@ccupid/ledger": "0.1.0",
+    "@ccupid/observatory": "0.1.0"
+  }
+}

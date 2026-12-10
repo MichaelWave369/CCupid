@@ -1,0 +1,42 @@
+{
+  "project": "CCupid",
+  "version": "0.7.0",
+  "milestone": "Compatibility Lab",
+  "timestamp_utc": "2026-08-15T02:26:36Z",
+  "verified": {
+    "first_spark_source_audit": "PASS",
+    "visual_spark_invariant_audit": "PASS",
+    "runtime_spark_invariant_audit": "PASS",
+    "living_network_invariant_audit": "PASS",
+    "resident_relay_invariant_audit": "PASS",
+    "capability_calibration_invariant_audit": "PASS",
+    "compatibility_lab_invariant_audit": "PASS",
+    "prisma_duplicate_field_source_audit": "PASS",
+    "typescript_tsx_parse": {
+      "status": "PASS",
+      "files_checked": 92,
+      "syntax_errors": 0,
+      "note": "Declaration file apps/web/next-env.d.ts excluded because TypeScript transpileModule crashes on declaration-only files; AST parse was used for source files."
+    },
+    "relative_import_audit": {
+      "status": "PASS",
+      "source_files_checked": 100,
+      "unresolved": 0
+    },
+    "json_parse_audit": {
+      "status": "PASS",
+      "json_files_checked": 37,
+      "errors": 0
+    }
+  },
+  "unverified_in_this_sandbox": {
+    "npm_install": "TIMEOUT after 60 seconds; no node_modules or package-lock residue retained",
+    "prisma_generate": "UNVERIFIED because dependencies could not be installed",
+    "prisma_db_push": "UNVERIFIED because dependencies could not be installed",
+    "semantic_typescript_typecheck": "UNVERIFIED because project dependencies/generated Prisma client are unavailable",
+    "vitest_execution": "UNVERIFIED; Compatibility Lab DB-backed integration test is authored but not executed here",
+    "next_production_build": "UNVERIFIED because dependencies could not be installed"
+  },
+  "important_fix": "v0.7 removes duplicate Prisma field declarations inherited from the v0.6 source and adds a source-semantic duplicate-field invariant so that class of error cannot silently recur.",
+  "claim_boundary": "PCAL-0.1 measures pair performance and candidate History Lift. It does not claim emergence."
+}

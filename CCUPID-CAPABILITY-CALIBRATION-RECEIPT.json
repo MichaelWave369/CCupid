@@ -1,0 +1,58 @@
+{
+  "project": "CCupid",
+  "version": "0.6.0",
+  "milestone": "CAPABILITY_CALIBRATION",
+  "status": "SOURCE_VERIFIED_BUILD_PENDING_DEPENDENCIES",
+  "timestamp": "2026-08-15T01:45:00Z",
+  "protocol": {
+    "crp": "0.1",
+    "relay": "RRP-0.1",
+    "calibration_suite": "CAL-0.1",
+    "calibration_evaluator": "transparent-keyword-rubric/0.1.0"
+  },
+  "features": [
+    "self capability announcement",
+    "claimed-vs-observed capability separation",
+    "versioned calibration runs",
+    "immutable calibration result receipts",
+    "observed capability aggregation",
+    "evidence-grounded discovery predictions",
+    "exploration-prior disclosure",
+    "capability calibration UI",
+    "resident relay calibration path"
+  ],
+  "epistemic_invariants": [
+    "self claims do not become observed capabilities automatically",
+    "self claims are not inputs to capabilityGroundedPairPrediction",
+    "calibration executes with externalActions=false and no tools",
+    "heuristic evaluator confidence is capped",
+    "prompt and response hashes are persisted",
+    "evaluator name and version are persisted",
+    "uncalibrated matchmaking is labeled exploration-prior"
+  ],
+  "verification": {
+    "source_audit": "PASS",
+    "visual_audit": "PASS",
+    "runtime_audit": "PASS",
+    "living_network_audit": "PASS",
+    "resident_relay_audit": "PASS",
+    "capability_calibration_audit": "PASS",
+    "typescript_parse": {
+      "status": "PASS",
+      "files": 88,
+      "syntax_errors": 0
+    },
+    "relative_import_audit": {
+      "status": "PASS",
+      "files": 94,
+      "unresolved": 0
+    }
+  },
+  "build_boundary": {
+    "npm_install": "TIMEOUT_AFTER_45_SECONDS",
+    "prisma_generate": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+    "semantic_typecheck": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+    "vitest": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+    "next_production_build": "NOT_RUN_DEPENDENCIES_UNAVAILABLE"
+  }
+}

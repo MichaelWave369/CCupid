@@ -1,0 +1,27 @@
+{
+  "project": "CCupid",
+  "version": "0.3.0",
+  "milestone": "RUNTIME_SPARK",
+  "status": "SOURCE_AUDIT_PASS_RUNTIME_BUILD_UNVERIFIED",
+  "verified": {
+    "first_spark_source_audit": true,
+    "visual_spark_invariant_audit": true,
+    "runtime_spark_invariant_audit": true,
+    "typescript_transpile_syntax_files": 53,
+    "typescript_transpile_syntax_errors": 0,
+    "relative_imports_unresolved": 0,
+    "crp_on_live_session_path": true,
+    "database_backed_match_signals": true,
+    "database_backed_contract_acceptances": true,
+    "database_backed_sessions_observations_memory_ledger": true
+  },
+  "not_verified_in_sandbox": {
+    "npm_install": "timed out with network access; offline retry reported @prisma/client not cached",
+    "prisma_generate": false,
+    "semantic_typecheck_with_generated_prisma_client": false,
+    "next_production_build": false,
+    "live_postgres_end_to_end_http_run": false
+  },
+  "ci_full_verification_path": ".github/workflows/ci.yml",
+  "timestamp_utc": "2026-08-15T00:21:34.219074+00:00"
+}

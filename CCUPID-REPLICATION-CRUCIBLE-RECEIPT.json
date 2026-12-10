@@ -1,0 +1,93 @@
+{
+  "project": "CCupid",
+  "version": "0.8.0",
+  "milestone": "REPLICATION_CRUCIBLE",
+  "suite": "RC-0.1",
+  "status": "SOURCE_VERIFIED_RUNTIME_PENDING_DEPENDENCIES",
+  "timestamp_utc": "2026-08-15T02:44:02Z",
+  "parent": {
+    "artifact": "CCupid-Compatibility-Lab-v0.7.0.zip",
+    "sha256": "75420751e1a9558003a402d903566a56781fe0769c937dd09dadc3be71a7c7c2"
+  },
+  "new_capabilities": [
+    "repeated five-arm relationship trials",
+    "seeded task-variant rotation",
+    "A_TO_B and B_TO_A counterbalancing",
+    "memory-ablation control",
+    "seeded nonparametric bootstrap 95% confidence intervals",
+    "two transparent evaluator views with agreement receipts",
+    "server-authoritative adapter/transport/model runtime receipts",
+    "PASS FAIL INSUFFICIENT replication gate",
+    "replication-crucible web UI and API",
+    "pair:replicate operator CLI",
+    "DB-backed replication integration tests"
+  ],
+  "scientific_firewalls": [
+    "no accepted relationship history means historyLift and ablationLift are null, not zero",
+    "fresh and memory-ablated arms receive no relationship context",
+    "a replication PASS is never promoted into an emergence claim",
+    "unknown runtime versions remain null rather than guessed"
+  ],
+  "deterministic_verification": {
+    "first_spark_audit": "PASS",
+    "visual_spark_audit": "PASS",
+    "runtime_spark_audit": "PASS",
+    "living_network_audit": "PASS",
+    "resident_relay_audit": "PASS",
+    "capability_calibration_audit": "PASS",
+    "compatibility_lab_audit": "PASS",
+    "prisma_semantic_source_audit": {
+      "status": "PASS",
+      "models": 42,
+      "enums": 22
+    },
+    "replication_crucible_audit": {
+      "status": "PASS",
+      "artifacts": 7,
+      "invariants": 20
+    },
+    "typescript_transpile_syntax": {
+      "status": "PASS",
+      "files": 97,
+      "errors": 0,
+      "excluded": "apps/web/next-env.d.ts because TypeScript transpileModule does not emit declaration files"
+    },
+    "relative_import_audit": {
+      "status": "PASS",
+      "source_files": 107,
+      "unresolved": 0
+    },
+    "ccupid_package_alias_audit": {
+      "status": "PASS",
+      "missing_aliases": 0
+    },
+    "json_parse_audit": {
+      "status": "PASS",
+      "files": 40,
+      "errors": 0
+    },
+    "replication_core_strict_typecheck_with_controlled_external_stubs": "PASS"
+  },
+  "dependency_installed_verification": {
+    "npm_install": {
+      "status": "TIMEOUT",
+      "timeout_seconds": 70
+    },
+    "prisma_generate": "UNVERIFIED",
+    "prisma_validate_or_db_push": "UNVERIFIED",
+    "full_semantic_typecheck": "UNVERIFIED",
+    "vitest_execution": "UNVERIFIED",
+    "next_production_build": "UNVERIFIED"
+  },
+  "replication_gate_minimums": {
+    "minimum_repeats": 4,
+    "minimum_task_variants": 2,
+    "both_pair_orders_required": true,
+    "minimum_evaluator_views": 2,
+    "runtime_receipts_required": 2,
+    "mean_evaluator_agreement": ">=0.75",
+    "positive_history_trial_fraction": ">=0.75",
+    "history_lift_ci_low": ">0",
+    "ablation_lift_ci_low": ">=0"
+  }
+}
